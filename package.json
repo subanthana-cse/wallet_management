@@ -1,0 +1,16 @@
+{
+  "name": "digital-wallet-system",
+  "version": "1.0.0",
+  "description": "Full-Stack Digital Wallet Transaction Management System",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev:backend": "node backend/src/server.js",
+    "seed": "node backend/src/seed.js",
+    "test": "npx --prefix backend jest tests/ --runInBand --detectOpenHandles --forceExit",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "keywords": ["wallet", "fintech", "jwt", "express", "react", "knex", "sqlite"],
+  "author": "Antigravity",
+  "license": "MIT"
+}

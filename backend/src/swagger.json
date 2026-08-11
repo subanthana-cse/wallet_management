@@ -1,0 +1,139 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Digital Wallet Transaction Management System API",
+    "version": "1.0.0",
+    "description": "Comprehensive REST API documentation for authentication, wallet balances, P2P money transfers, admin management, and financial reporting."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register a new user and create digital wallet automatically",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "John Doe" },
+                  "email": { "type": "string", "example": "john@example.com" },
+                  "phone": { "type": "string", "example": "9876543210" },
+                  "password": { "type": "string", "example": "Password123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User & wallet created successfully" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Authenticate user & return JWT token",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string", "example": "john@example.com" },
+                  "password": { "type": "string", "example": "Password123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login successful" }
+        }
+      }
+    },
+    "/api/wallet": {
+      "get": {
+        "summary": "Get logged in user wallet balance & status",
+        "responses": {
+          "200": { "description": "Wallet profile details" }
+        }
+      }
+    },
+    "/api/wallet/deposit": {
+      "post": {
+        "summary": "Deposit funds into wallet",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": { "type": "number", "example": 1000 },
+                  "remarks": { "type": "string", "example": "Salary top-up" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Deposit successful" }
+        }
+      }
+    },
+    "/api/transactions/transfer": {
+      "post": {
+        "summary": "Atomic money transfer to another registered user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "recipient": { "type": "string", "example": "alice@example.com" },
+                  "amount": { "type": "number", "example": 250 },
+                  "remarks": { "type": "string", "example": "Lunch refund" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Money transfer completed" }
+        }
+      }
+    },
+    "/api/admin/dashboard": {
+      "get": {
+        "summary": "Get system wide admin metrics & transaction summary",
+        "responses": {
+          "200": { "description": "Admin metrics payload" }
+        }
+      }
+    }
+  }
+}
